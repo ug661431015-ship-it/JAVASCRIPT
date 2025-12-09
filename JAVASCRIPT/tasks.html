@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Tasks</title>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+
+                //By default, submit button is disabled
+                document.querySelector('#submit').disabled = true;
+
+                document.querySelector('tasks').onkeyup = () => {
+                            if (document.querySelector('#tasks').value.length > 0) {
+
+                            }else {
+                                 document.querySelector('#submit').disabled = true;
+                            }
+                    document.querySelector('#submit').disabled = false;
+                }
+                    
+
+
+
+                document.querySelector('form').onsubmit = () => {
+                const task = document.querySelector('#tasks').value;
+               
+                const li = document.createElement('li');
+                li.innerHTML = task;
+
+                document.querySelector('#tasks').append(li);
+
+                document.querySelector('#tasks').value = '';
+                document.querySelector('#submit').disabled = true;
+
+                //stop the form from submitting
+                return false;
+                }
+
+            });
+
+
+        </script>        
+     </head>
+    <body>
+        <h1>Taska</h1>
+        <ul id="tasks">
+        </ul>
+        <form>
+            <input type="text" placeholder="New task" type="text">
+            <input id="submit" type="submit">
+        </form>
+     
+
+    </body>
+
+</html>
+
